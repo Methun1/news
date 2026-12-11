@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="News">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root {
+    --bg: #f4f4f1; --card: #ffffff; --text: #17181a; --muted: #73767c; --line: #e6e6e1; --chip: #eeeeea;
+    --accent: #c2362b; --accent-soft: #fbe7e4; --blue: #1f63b4;
+    --serif: "Iowan Old Style", "Charter", Georgia, "Noto Serif Bengali", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1012; --card: #1a1b1e; --text: #eeeff1; --muted: #9a9da3; --line: #2a2c30; --chip: #24262a;
+      --accent: #ff6e61; --accent-soft: #3a1c19; --blue: #6aa8f0; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body { margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--text);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 28px); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h1 { font: 800 30px/1.1 var(--serif); margin: 0; letter-spacing: -.5px; }
+  .icon-btn { background: none; border: none; color: var(--muted); font-size: 20px; padding: 6px 4px; line-height: 1; }
+  .icon-btn.spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sub { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
+  .sub.warn { color: var(--accent); }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; border: none; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; background: var(--chip); color: var(--muted); }
+  .tabs button.on { background: var(--text); color: var(--bg); }
+
+  .topic { display: block; width: 100%; text-align: left; background: var(--card); border: none; border-radius: 18px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .topic .head { display: flex; gap: 12px; }
+  .rank { font: 800 26px/1 var(--serif); color: var(--accent); min-width: 26px; }
+  .topic h2 { font: 700 19px/1.3 var(--serif); margin: 0; }
+  .meter { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .meter b { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .meter .bar { flex: 1; height: 5px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .papers { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .papers span { font-size: 12px; background: var(--chip); color: var(--muted); border-radius: 6px; padding: 2px 7px; }
+
+  .detail .h { font: 800 25px/1.25 var(--serif); margin: 6px 0 10px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 16px; text-align: center; }
+  .stats div { background: var(--card); border-radius: 14px; padding: 10px 4px; }
+  .stats b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: 11.5px; color: var(--muted); }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); margin: 6px 2px 8px; }
+  .art { display: flex; gap: 12px; background: var(--card); border-radius: 14px; padding: 13px 14px; margin-bottom: 8px; }
+  .art img { width: 20px; height: 20px; border-radius: 4px; flex: none; margin-top: 2px; background: var(--chip); }
+  .art .src { font-size: 12.5px; font-weight: 700; color: var(--blue); }
+  .art .t { font-size: 16px; line-height: 1.35; margin: 2px 0 3px; }
+  .art .when { font-size: 12px; color: var(--muted); }
+  .art .go { margin-left: auto; color: var(--muted); align-self: center; font-size: 18px; }
+  .back { background: none; border: none; color: var(--blue); font-size: 16px; font-weight: 600; padding: 4px 0; }
+
+  .card { background: var(--card); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  .card p, .card li { font-size: 14px; color: var(--muted); }
+  .card ol { padding-left: 18px; }
+  .card input { width: 100%; font: inherit; font-size: 15px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); margin-top: 6px; }
+  .btn { display: block; width: 100%; border: none; border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 700; color: #fff; background: var(--accent); margin-top: 12px; }
+  .btn.plain { background: var(--chip); color: var(--text); }
+  .msg { font-size: 14px; margin-top: 10px; min-height: 18px; }
+  .msg.err { color: var(--accent); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
+  .skel { height: 120px; border-radius: 18px; background: var(--card); margin-bottom: 10px; opacity: .6; animation: pulse 1.2s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .skel, .icon-btn.spin { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="setup" hidden>
+  <div class="top"><h1>News</h1><button class="back" id="setupClose" hidden>Done</button></div>
+  <div class="card" style="margin-top:14px">
+    <b>Connect the News Sync script</b>
+    <p>The script checks Google News every hour, which covers thousands of newspapers, and finds the 10 stories carried by the most papers.</p>
+    <ol><li>Make the "News Sync" script once (steps in the README).</li><li>Paste its address below. It ends in <b>/exec</b>.</li></ol>
+    <input id="cfgUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    <button class="btn" id="cfgSave">Connect</button>
+    <div class="msg" id="cfgMsg"></div>
+  </div>
+</div>
+
+<div class="wrap" id="listView">
+  <div class="top"><h1>Top 10 News</h1>
+    <div><button class="icon-btn" id="refresh" aria-label="Refresh">↻</button><button class="icon-btn" id="gear" aria-label="Settings">⚙︎</button></div></div>
+  <div class="sub" id="sub"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+</div>
+
+<div class="wrap detail" id="detailView" hidden>
+  <button class="back" id="back">‹ Top 10</button>
+  <div class="h" id="dTitle"></div>
+  <div class="stats" id="dStats"></div>
+  <div class="label">How each newspaper covered it</div>
+  <div id="dArts"></div>
+</div>
+
+<script>
+const EDS = [['bd', 'বাংলাদেশ'], ['bden', 'Bangladesh · English'], ['world', 'World']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem('nw-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('nw-' + k, JSON.stringify(v)); } catch (e) {} } };
+let URL_ = store.get('url', null), ED = store.get('ed', 'bd'), D = null, busy = false;
+
+const ago = t => { if (!t) return ''; const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+const clock = t => t ? new Date(t).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }) + ', ' +
+  new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+
+function get(ed, refresh) {
+  return fetch(URL_ + '?ed=' + ed + (refresh ? '&refresh=1' : ''), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('Script replied ' + r.status); return r.json(); })
+    .then(d => { if (d.error) throw new Error(d.error); return d; });
+}
+
+function load(refresh) {
+  if (!URL_) return showSetup();
+  const cached = store.get('data-' + ED, null);
+  if (cached && !D) { D = cached; render(); }
+  if (!cached) $('list').innerHTML = '<div class="skel"></div>'.repeat(5);
+  busy = true; $('refresh').classList.add('spin');
+  if (refresh) $('sub').textContent = 'Checking the newspapers…';
+  const ed = ED;
+  get(ed, refresh).then(d => {
+    busy = false; $('refresh').classList.remove('spin');
+    store.set('data-' + ed, d);
+    if (ed === ED) { D = d; render(); }
+  }).catch(e => {
+    busy = false; $('refresh').classList.remove('spin');
+    if (ed !== ED) return;
+    if (D) { render(); $('sub').textContent = 'Offline: ' + $('sub').textContent; $('sub').className = 'sub warn'; }
+    else { $('list').innerHTML = `<div class="empty">Could not load the news.<br>${esc(e.message)}</div>`; $('sub').textContent = ''; }
+  });
+}
+
+function render() {
+  $('tabs').innerHTML = EDS.map(([k, n]) => `<button data-ed="${k}" class="${k === ED ? 'on' : ''}">${n}</button>`).join('');
+  if (!D) return;
+  $('sub').className = 'sub' + (D.warning ? ' warn' : '');
+  $('sub').textContent = D.warning || `Updated ${ago(D.built)} · ${D.checked} stories checked`;
+  const max = D.topics.length ? D.topics[0].papers : 1;
+  $('list').innerHTML = D.topics.length ? D.topics.map((t, i) => `
+    <button class="topic" data-i="${i}">
+      <div class="head"><div class="rank">${i + 1}</div><h2>${esc(t.title)}</h2></div>
+      <div class="meter"><span><b>${t.papers}</b> newspapers</span><span class="bar"><i style="width:${(t.papers / max * 100).toFixed(0)}%"></i></span><span>${ago(t.latest)}</span></div>
+      <div class="papers">${t.articles.slice(0, 6).map(a => `<span>${esc(a.source)}</span>`).join('')}${t.papers > 6 ? `<span>+${t.papers - 6}</span>` : ''}</div>
+    </button>`).join('') : '<div class="empty">No stories yet. Tap ↻ in a minute.</div>';
+  $('list').querySelectorAll('.topic').forEach(b => b.onclick = () => openTopic(D.topics[b.dataset.i]));
+}
+
+function openTopic(t) {
+  $('listView').hidden = true; $('detailView').hidden = false; scrollTo(0, 0);
+  $('dTitle').textContent = t.title;
+  const hrs = t.first && t.latest ? Math.max(1, Math.round((t.latest - t.first) / 3600000)) : 0;
+  $('dStats').innerHTML = `<div><b>${t.papers}</b><span>newspapers</span></div>
+    <div><b>${t.first ? new Date(t.first).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }) : '—'}</b><span>first report</span></div>
+    <div><b>${hrs ? hrs + ' h' : '—'}</b><span>in the news</span></div>`;
+  $('dArts').innerHTML = t.articles.map(a => `
+    <a class="art" href="${esc(a.link)}" target="_blank" rel="noopener">
+      ${a.site ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(a.site)}&sz=64" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<img alt="">'}
+      <div><div class="src">${esc(a.source)}</div><div class="t">${esc(a.title)}</div><div class="when">${clock(a.time)}${a.time ? ' · ' + ago(a.time) : ''}</div></div>
+      <span class="go">›</span>
+    </a>`).join('');
+}
+$('back').onclick = () => { $('detailView').hidden = true; $('listView').hidden = false; };
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-ed]'); if (!b || b.dataset.ed === ED) return;
+  ED = b.dataset.ed; store.set('ed', ED); D = store.get('data-' + ED, null); render(); if (!D) $('sub').textContent = ''; load(false);
+});
+$('refresh').onclick = () => { if (!busy) load(true); };
+
+// settings
+function showSetup() { $('listView').hidden = true; $('detailView').hidden = true; $('setup').hidden = false; $('setupClose').hidden = !URL_; $('cfgUrl').value = URL_ || ''; $('cfgMsg').textContent = ''; }
+$('gear').onclick = showSetup;
+$('setupClose').onclick = () => { $('setup').hidden = true; $('listView').hidden = false; };
+$('cfgSave').onclick = () => {
+  const u = $('cfgUrl').value.trim();
+  const msg = (t, err) => { $('cfgMsg').textContent = t; $('cfgMsg').className = 'msg' + (err ? ' err' : ''); };
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)) return msg('The address should start with https://script.google.com/ and end with /exec', true);
+  msg('Connecting… the first time can take a minute.');
+  const old = URL_; URL_ = u;
+  get(ED).then(d => { store.set('url', u); store.set('data-' + ED, d); D = d; $('setup').hidden = true; $('listView').hidden = false; render(); })
+    .catch(e => { URL_ = old; msg('Could not connect: ' + e.message, true); });
+};
+
+// fresh news each time the app comes back to the screen (at most every 10 minutes)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && URL_ && (!D || Date.now() - (store.get('seen-' + ED, 0)) > 600000)) { store.set('seen-' + ED, Date.now()); load(false); }
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
+load(false);
+</script>
+</body>
+</html>
